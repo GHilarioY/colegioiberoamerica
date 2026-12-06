@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Libro de Reclamaciones · Colegio Iberoamérica</title>
+<meta name="description" content="Libro de Reclamaciones virtual del Colegio Iberoamérica, San Ramón, conforme al Código de Protección y Defensa del Consumidor.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/web/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Poppins',Arial,sans-serif;background:#f4f7ff;color:#0a1f5c;line-height:1.5}
+header{background:#fbfbf8;border-bottom:1px solid #d5def5}
+header .in{max-width:900px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header img{height:50px;width:auto}
+header a.back{color:#0b3dc2;font-weight:600;font-size:14px;text-decoration:none}
+main{max-width:900px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:28px;margin:0 0 4px}
+.sub{color:#33427a;margin:0 0 20px;font-size:15px}
+.prov{background:#0a1f5c;color:#f4f7ff;border-radius:18px;padding:18px 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 24px;font-size:14px}
+.prov b{color:#ffc20e;font-weight:600;display:block;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+.meta{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0 0;font-size:14px;color:#33427a}
+.meta span{background:#fff;border:1px solid #d5def5;border-radius:10px;padding:6px 12px}
+fieldset{border:1px solid #d5def5;background:#fff;border-radius:18px;padding:18px 20px 20px;margin:18px 0 0}
+legend{font-weight:800;font-size:16px;padding:0 8px;color:#0b3dc2}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+label{display:block;font-size:13px;font-weight:600}
+label small{font-weight:400;color:#5a6aa3}
+input,select,textarea{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1px solid #c5d0ee;border-radius:10px;font:inherit;font-size:15px;color:#0a1f5c;background:#fbfbf8}
+textarea{min-height:110px;resize:vertical}
+.radios{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.radios label{display:flex;gap:10px;align-items:flex-start;border:1px solid #c5d0ee;border-radius:12px;padding:12px 14px;flex:1 1 260px;font-weight:400;cursor:pointer}
+.radios input{width:auto;margin:3px 0 0}
+.radios b{display:block}
+.full{grid-column:1/-1}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px;margin-top:16px}
+.check input{width:auto;margin-top:3px}
+button{margin-top:20px;width:100%;background:#ffc20e;color:#0a1f5c;border:0;border-radius:14px;padding:16px;font:inherit;font-weight:800;font-size:17px;cursor:pointer}
+.nota{font-size:12.5px;color:#33427a;margin-top:18px;background:#fff;border-left:4px solid #ffc20e;border-radius:8px;padding:12px 14px}
+#ok{display:none}
+.copia{background:#fff;border:1px solid #d5def5;border-radius:18px;padding:22px;margin-top:18px;font-size:14px}
+.copia h2{margin:0 0 6px;font-size:20px}
+.copia table{width:100%;border-collapse:collapse;margin-top:10px}
+.copia td{border-bottom:1px solid #e4ebff;padding:7px 6px;vertical-align:top}
+.copia td:first-child{width:38%;color:#5a6aa3}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.acciones a,.acciones button{flex:1 1 220px;margin:0;text-align:center;text-decoration:none;border-radius:12px;padding:14px;font-weight:700;font-size:15px}
+.wa{background:#1f9e55;color:#fff}
+.mail{background:#0b3dc2;color:#fff}
+.print{background:#e4ebff!important;color:#0a1f5c!important}
+@media print{header,.acciones,.no-print{display:none!important} body{background:#fff} .copia{border:0}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a href="../"><img src="../img/web/logo_completo.webp" alt="Colegio Iberoamérica · Elige aprender"></a>
+<a class="back" href="../">‹ Volver a la web</a>
+</div></header>
+<main>
+<div id="formulario">
+<h1>Libro de Reclamaciones</h1>
+<p class="sub">Hoja de Reclamación virtual, conforme al Código de Protección y Defensa del Consumidor (Ley N.º 29571) y su Reglamento del Libro de Reclamaciones (D.S. N.º 011-2011-PCM, modificado por D.S. N.º 101-2022-PCM).</p>
+
+<div class="prov">
+<div><b>Proveedor</b><span id="pRazon"></span></div>
+<div><b>RUC</b><span id="pRuc"></span></div>
+<div class="full" style="grid-column:1/-1"><b>Domicilio</b><span id="pDir"></span></div>
+</div>
+<div class="meta"><span>Hoja N.º <strong id="numHoja"></strong></span><span>Fecha: <strong id="fecha"></strong></span></div>
+
+<form id="lr">
+<fieldset>
+<legend>1. Identificación del consumidor reclamante</legend>
+<div class="grid">
+<label class="full">Nombres y apellidos<input required name="nombre" autocomplete="name"></label>
+<label>Tipo de documento<select name="tipodoc"><option>DNI</option><option>Carné de extranjería</option><option>Pasaporte</option></select></label>
+<label>Número de documento<input required name="doc" inputmode="numeric"></label>
+<label class="full">Domicilio<input required name="domicilio" autocomplete="street-address"></label>
+<label>Teléfono<input required name="telefono" type="tel" autocomplete="tel"></label>
+<label>Correo electrónico<input required name="correo" type="email" autocomplete="email"></label>
+<label class="full">Padre, madre o apoderado <small>(solo si el reclamante es menor de edad)</small><input name="apoderado"></label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>2. Identificación del bien contratado</legend>
+<div class="grid">
+<label>Tipo<select name="tipobien"><option>Servicio</option><option>Producto</option></select></label>
+<label>Monto reclamado (S/) <small>(si corresponde)</small><input name="monto" inputmode="decimal" placeholder="0.00"></label>
+<label class="full">Descripción del servicio o producto<input required name="bien" placeholder="Ej.: servicio educativo de 3.° de primaria, matrícula, constancia de estudios"></label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>3. Detalle de la reclamación y pedido del consumidor</legend>
+<div class="radios">
+<label><input type="radio" name="tipo" value="Reclamo" required><span><b>Reclamo</b>Disconformidad relacionada con los productos o servicios.</span></label>
+<label><input type="radio" name="tipo" value="Queja"><span><b>Queja</b>Disconformidad no relacionada con los productos o servicios, o malestar respecto a la atención al público.</span></label>
+</div>
+<div class="grid" style="margin-top:14px">
+<label class="full">Detalle<textarea required name="detalle"></textarea></label>
+<label class="full">Pedido<textarea required name="pedido" style="min-height:80px"></textarea></label>
+</div>
+</fieldset>
+
+<label class="check"><input type="checkbox" required> <span>Declaro que los datos consignados son verdaderos y autorizo al Colegio Iberoamérica a utilizarlos solo para atender esta reclamación, conforme a la Ley N.º 29733, Ley de Protección de Datos Personales.</span></label>
+<button type="submit">Enviar hoja de reclamación</button>
+
+<p class="nota">La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para interponer una denuncia ante el INDECOPI. El proveedor deberá dar respuesta al reclamo o queja en un plazo no mayor a quince (15) días hábiles improrrogables.</p>
+</form>
+</div>
+
+<div id="ok">
+<h1>Hoja de reclamación registrada</h1>
+<p class="sub no-print">Guarde esta copia. Para completar el envío al colegio, toque <b>Enviar por WhatsApp</b> o <b>Enviar por correo</b>. Le responderemos en un plazo máximo de 15 días hábiles.</p>
+<div class="copia" id="copia"></div>
+<div class="acciones">
+<a class="wa" id="btnWa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+<a class="mail" id="btnMail" href="#">Enviar por correo</a>
+<button class="print" type="button" onclick="window.print()">Imprimir o guardar en PDF</button>
+</div>
+</div>
+</main>
+
+<script>
+// Datos del proveedor: completar RUC y razón social exactos según SUNAT
+var PROVEEDOR={razon:'Institución Educativa Particular "Iberoamérica"',ruc:'[RUC por completar]',dir:'Jr. Tarma N.º 100, San Ramón, Chanchamayo, Junín',correo:'contacto@colegioiberoamerica.com',wsp:'51947707706'};
+document.getElementById('pRazon').textContent=PROVEEDOR.razon;
+document.getElementById('pRuc').textContent=PROVEEDOR.ruc;
+document.getElementById('pDir').textContent=PROVEEDOR.dir;
+var now=new Date();
+function p(n){return String(n).padStart(2,'0')}
+var num='LR-'+now.getFullYear()+p(now.getMonth()+1)+p(now.getDate())+'-'+p(now.getHours())+p(now.getMinutes())+p(now.getSeconds());
+var fecha=p(now.getDate())+'/'+p(now.getMonth()+1)+'/'+now.getFullYear()+' '+p(now.getHours())+':'+p(now.getMinutes());
+document.getElementById('numHoja').textContent=num;
+document.getElementById('fecha').textContent=fecha;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+document.getElementById('lr').addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=Object.fromEntries(new FormData(this));
+  var filas=[['Hoja N.º',num],['Fecha',fecha],['Proveedor',PROVEEDOR.razon],['RUC',PROVEEDOR.ruc],['Domicilio del proveedor',PROVEEDOR.dir],
+   ['Consumidor',d.nombre],['Documento',d.tipodoc+' '+d.doc],['Domicilio',d.domicilio],['Teléfono',d.telefono],['Correo',d.correo],
+   ['Padre, madre o apoderado',d.apoderado||'—'],['Bien contratado',d.tipobien+': '+d.bien],['Monto reclamado',d.monto?('S/ '+d.monto):'—'],
+   ['Tipo',d.tipo],['Detalle',d.detalle],['Pedido',d.pedido]];
+  var html='<h2>Copia de la Hoja de Reclamación</h2><table>'+filas.map(function(f){return '<tr><td>'+esc(f[0])+'</td><td>'+esc(f[1]).replace(/\n/g,'<br>')+'</td></tr>'}).join('')+'</table><p style="font-size:12.5px;color:#33427a;margin-top:12px">Respuesta del proveedor en un plazo no mayor a quince (15) días hábiles improrrogables.</p>';
+  document.getElementById('copia').innerHTML=html;
+  var texto='LIBRO DE RECLAMACIONES - '+d.tipo.toUpperCase()+'\n'+filas.map(function(f){return f[0]+': '+f[1]}).join('\n');
+  document.getElementById('btnWa').href='https://wa.me/'+PROVEEDOR.wsp+'?text='+encodeURIComponent(texto);
+  document.getElementById('btnMail').href='mailto:'+PROVEEDOR.correo+'?cc='+encodeURIComponent(d.correo)+'&subject='+encodeURIComponent('Libro de Reclamaciones '+num+' - '+d.tipo)+'&body='+encodeURIComponent(texto);
+  document.getElementById('formulario').style.display='none';
+  document.getElementById('ok').style.display='block';
+  window.scrollTo(0,0);
+});
+</script>
+</body>
+</html>

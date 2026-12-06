@@ -20,47 +20,76 @@
 body{margin:0;font-family:'Poppins',Arial,sans-serif}
 a{color:#0b3dc2}a:hover{color:#072a8f}
 </style>
-<style>html{scroll-behavior:smooth} img{max-width:100%} @media(max-width:640px){h1{font-size:38px!important} h2{font-size:30px!important}}</style>
+<style>
+.burger{display:none;background:#e4ebff;border:0;border-radius:12px;width:46px;height:46px;align-items:center;justify-content:center;cursor:pointer}
+@media(max-width:760px){
+ .topbar{padding:7px 14px!important;gap:10px!important;font-size:12.5px!important}
+ .topbar .tb-text{display:none}
+ .hdr{padding:10px 16px!important;flex-wrap:nowrap!important;position:relative}
+ .hdr img{height:44px!important}
+ .burger{display:flex}
+ .cta-top{display:none!important}
+ .nav{display:none!important;position:absolute;left:0;right:0;top:100%;z-index:50;background:#fbfbf8;border-bottom:1px solid #d5def5;box-shadow:0 12px 24px rgba(10,31,92,.12);flex-direction:column;gap:0!important;padding:6px 16px 14px}
+ .nav.open{display:flex!important}
+ .nav a{padding:13px 4px;border-bottom:1px solid #e4ebff;font-size:16px}
+ .nav a:last-child{border-bottom:0}
+ .hero-in{padding:44px 20px 36px!important}
+ .hero-in h1{font-size:34px!important}
+ .hero-in p{font-size:16px!important;margin-top:14px!important}
+ .ctas{flex-direction:column;gap:10px!important;margin-top:24px!important}
+ .ctas a{text-align:center;padding:15px!important;font-size:16px!important}
+ .stats{grid-template-columns:1fr 1fr!important;gap:10px!important;margin-top:28px!important}
+ .stats>div{padding:14px!important}
+ .stats>div>div:first-child{font-size:28px!important}
+ .stats>div>div:last-child{font-size:12.5px!important}
+ .razones{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;padding-bottom:10px;margin:0 -20px;padding-left:20px;padding-right:20px}
+ .razones>div{flex:0 0 82%;scroll-snap-align:start}
+ #nosotros,#vida,#espacios,#alianzas{padding-top:48px!important;padding-bottom:40px!important}
+ #admision>div{padding:48px 20px!important}
+ #admision form{padding:22px!important}
+}
+html{scroll-behavior:smooth} img{max-width:100%} @media(max-width:640px){h1{font-size:38px!important} h2{font-size:30px!important}}</style>
 </head>
 <body>
 <div style="font-family:'Poppins',Arial,sans-serif;color:#0a1f5c;background:#f4f7ff;width:100%;position:relative">
 
 <!-- Barra superior -->
-<div style="background:#0a1f5c;color:#f4f7ff;font-size:14px;padding:8px 24px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px;align-items:center">
+<div class="topbar" style="background:#0a1f5c;color:#f4f7ff;font-size:14px;padding:8px 24px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px;align-items:center">
 <span style="background:#ffc20e;color:#0a1f5c;font-weight:700;border-radius:999px;padding:2px 12px">ADMISIÓN 2027</span>
-<span>Inscripciones abiertas para primaria y secundaria</span>
+<span class="tb-text">Inscripciones abiertas para primaria y secundaria</span>
 <a href="#admision" style="color:#ffc20e;font-weight:600">Postula aquí</a>
 </div>
 
 <!-- Menú -->
 <div style="background:#fbfbf8;border-bottom:1px solid #d5def5">
-<div style="max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+<div class="hdr" style="max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
 <div style="display:flex;align-items:center;gap:12px">
 <img src="img/web/logo_completo.webp" alt="Colegio Iberoamérica · Elige aprender" style="height:58px;width:auto">
 </div>
-<div style="display:flex;flex-wrap:wrap;gap:24px;font-size:15px;font-weight:600">
+<button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a1f5c" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav class="nav" style="display:flex;flex-wrap:wrap;gap:24px;font-size:15px;font-weight:600">
 <a href="#nosotros" style="color:#0a1f5c;text-decoration:none">Nosotros</a>
 <a href="#vida" style="color:#0a1f5c;text-decoration:none">Vida escolar</a>
 <a href="#espacios" style="color:#0a1f5c;text-decoration:none">Espacios</a>
 <a href="#admision" style="color:#0a1f5c;text-decoration:none">Admisión</a>
 <a href="#alianzas" style="color:#0a1f5c;text-decoration:none">Alianzas estratégicas</a>
 <a href="boletin/" style="color:#0a1f5c;text-decoration:none">Boletín 2027</a>
-</div>
-<a href="#admision" style="background:#ffc20e;color:#0a1f5c;font-weight:700;text-decoration:none;border-radius:12px;padding:12px 22px;font-size:15px">Regístrate aquí</a>
+</nav>
+<a class="cta-top" href="#admision" style="background:#ffc20e;color:#0a1f5c;font-weight:700;text-decoration:none;border-radius:12px;padding:12px 22px;font-size:15px">Regístrate aquí</a>
 </div>
 </div>
 
 <!-- Hero -->
 <div style="position:relative;background:#072a8f;color:#fbfbf8;overflow:hidden">
 <img src="img/web/portada.webp" alt="Estudiantes formados por grados en el campo deportivo del Colegio Iberoamérica" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;opacity:0.45">
-<div style="position:relative;max-width:1200px;margin:0 auto;padding:96px 24px 80px">
+<div class="hero-in" style="position:relative;max-width:1200px;margin:0 auto;padding:96px 24px 80px">
 <h1 style="margin:0;font-family:'Signika','Poppins',Arial,sans-serif;font-size:62px;line-height:1.08;font-weight:700;max-width:780px">Formamos agentes de cambio con sólidos principios y convicciones</h1>
 <p style="margin:24px 0 0;font-size:20px;line-height:1.5;max-width:620px;color:#e4ebff;font-style:italic">Educación formativa y preventiva inspirada en la escuela salesiana, para que cada estudiante se supere y sea una persona de bien.</p>
-<div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:36px">
+<div class="ctas" style="display:flex;flex-wrap:wrap;gap:16px;margin-top:36px">
 <a href="#admision" style="background:#ffc20e;color:#0a1f5c;font-weight:700;text-decoration:none;border-radius:14px;padding:16px 28px;font-size:17px">Asegura su vacante 2027</a>
 <a href="https://wa.me/51947707706?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20admisi%C3%B3n%202027" style="background:#fbfbf8;color:#0a1f5c;font-weight:700;text-decoration:none;border-radius:14px;padding:16px 28px;font-size:17px">Escríbenos por WhatsApp</a>
 </div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:56px;max-width:900px">
+<div class="stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:56px;max-width:900px">
 <div style="background:rgba(10,31,92,0.75);border-radius:18px;padding:20px"><div style="font-size:40px;font-weight:800;color:#ffc20e;line-height:1">+25 años</div><div style="font-size:15px;margin-top:6px">formando estudiantes en San Ramón</div></div>
 <div style="background:rgba(10,31,92,0.75);border-radius:18px;padding:20px"><div style="font-size:40px;font-weight:800;color:#ffc20e;line-height:1">7</div><div style="font-size:15px;margin-top:6px">talleres y programas educativos: deporte, arte y lectura</div></div>
 </div>
@@ -71,7 +100,7 @@ a{color:#0b3dc2}a:hover{color:#072a8f}
 <div id="nosotros" style="max-width:1200px;margin:0 auto;padding:88px 24px 40px">
 <p style="margin:0;font-size:14px;font-weight:700;letter-spacing:2px;color:#0b3dc2">POR QUÉ ELEGIRNOS</p>
 <h2 style="margin:8px 0 40px;font-size:40px;font-weight:800;line-height:1.15">Cinco razones por las que las familias nos eligen</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px">
+<div class="razones" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px">
 <div style="background:#fbfbf8;border-radius:24px;overflow:hidden;border:1px solid #d5def5">
 <img loading="lazy" decoding="async" src="img/web/pintando.webp" alt="Niños de primaria pintando en el aula" style="width:100%;height:200px;object-fit:cover">
 <div style="padding:24px"><div style="font-size:14px;font-weight:700;color:#0b3dc2">01</div><h3 style="margin:6px 0 10px;font-size:22px">Atención personalizada</h3><p style="margin:0;font-size:16px;line-height:1.55;color:#33427a">Docentes que conocen a cada estudiante por su nombre, su ritmo y sus talentos.</p></div>
@@ -100,10 +129,10 @@ a{color:#0b3dc2}a:hover{color:#072a8f}
 <p style="margin:0;font-size:14px;font-weight:700;letter-spacing:2px;color:#0b3dc2">NUESTROS ESPACIOS</p>
 <h2 style="margin:8px 0 32px;font-size:40px;font-weight:800;line-height:1.15">Espacios para aprender, jugar y crecer</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
-<figure style="margin:0;background:#fbfbf8;border:1px solid #d5def5;border-radius:20px;overflow:hidden"><div style="height:220px;display:flex;gap:4px"><div style="position:relative;flex:1;min-width:0"><img loading="lazy" decoding="async" src="img/web/futbol_v.webp" alt="Campo de fútbol 6 con grass sintético y arcos" style="width:100%;height:220px;object-fit:cover;display:block"><span style="position:absolute;left:8px;bottom:8px;background:#ffc20e;color:#0a1f5c;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px">Fútbol 6</span></div><div style="position:relative;flex:1;min-width:0"><img loading="lazy" decoding="async" src="img/web/voley_v.webp" alt="Campo de vóley con grass, net y mallas perimétricas (imagen referencial)" style="width:100%;height:220px;object-fit:cover;display:block"><span style="position:absolute;right:8px;top:8px;background:rgba(10,31,92,.75);color:#fff;font-size:11px;padding:3px 8px;border-radius:999px">Imagen referencial</span><span style="position:absolute;left:8px;bottom:8px;background:#ffc20e;color:#0a1f5c;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px">Vóley</span></div></div><figcaption style="padding:18px 20px"><div style="font-weight:700;font-size:18px">Campo deportivo de fútbol 6 y vóley</div><div style="font-size:15px;color:#33427a;margin-top:4px;line-height:1.5">Dos campos para la educación física, los talleres y los grandes eventos del colegio.</div></figcaption></figure>
+<figure style="margin:0;background:#fbfbf8;border:1px solid #d5def5;border-radius:20px;overflow:hidden"><div style="height:220px;display:flex;gap:4px"><div style="position:relative;flex:1;min-width:0"><img loading="lazy" decoding="async" src="img/web/futbol_v.webp" alt="Campo de fútbol 6 con grass sintético y arcos" style="width:100%;height:220px;object-fit:cover;display:block"><span style="position:absolute;left:8px;bottom:8px;background:#ffc20e;color:#0a1f5c;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px">Fútbol 6</span></div><div style="position:relative;flex:1;min-width:0"><img loading="lazy" decoding="async" src="img/web/voley_v.webp" alt="Campo de vóley con grass, net y mallas perimétricas" style="width:100%;height:220px;object-fit:cover;display:block"><span style="position:absolute;left:8px;bottom:8px;background:#ffc20e;color:#0a1f5c;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px">Vóley</span></div></div><figcaption style="padding:18px 20px"><div style="font-weight:700;font-size:18px">Campo deportivo de fútbol 6 y vóley</div><div style="font-size:15px;color:#33427a;margin-top:4px;line-height:1.5">Dos campos para la educación física, los talleres y los grandes eventos del colegio.</div></figcaption></figure>
 <figure style="margin:0;background:#fbfbf8;border:1px solid #d5def5;border-radius:20px;overflow:hidden"><div style="height:220px;display:flex;gap:4px"><img loading="lazy" decoding="async" src="img/web/bio_riego3.webp" alt="Estudiante regando las plantas del biohuerto" style="flex:65;min-width:0;width:65%;height:220px;object-fit:cover;object-position:70% 80%"><img loading="lazy" decoding="async" src="img/web/bio_huerto2.webp" alt="Área de biohuerto del colegio con cultivos y estructuras de bambú" style="flex:35;min-width:0;width:35%;height:220px;object-fit:cover"></div><figcaption style="padding:18px 20px"><div style="font-weight:700;font-size:18px">Área de biohuerto</div><div style="font-size:15px;color:#33427a;margin-top:4px;line-height:1.5">La naturaleza como aula: cultivamos, cuidamos y aprendemos ciencia aplicada.</div></figcaption></figure>
 <figure style="margin:0;background:#fbfbf8;border:1px solid #d5def5;border-radius:20px;overflow:hidden"><img loading="lazy" decoding="async" src="img/web/aula_sec.webp" alt="Aula de secundaria" style="width:100%;height:220px;object-fit:cover"><figcaption style="padding:18px 20px"><div style="font-weight:700;font-size:18px">Aulas acogedoras</div><div style="font-size:15px;color:#33427a;margin-top:4px;line-height:1.5">Ambientes ordenados y decorados por los propios estudiantes, pensados para aprender.</div></figcaption></figure>
-<figure style="margin:0;background:#fbfbf8;border:1px solid #d5def5;border-radius:20px;overflow:hidden"><img loading="lazy" decoding="async" src="img/web/aula.webp" alt="Estudiantes trabajando con robótica y laptops en el aula de innovación (imagen referencial)" style="width:100%;height:220px;object-fit:cover"><figcaption style="padding:18px 20px"><div style="font-weight:700;font-size:18px">Aula de innovación y tecnología</div><div style="font-size:15px;color:#33427a;margin-top:4px;line-height:1.5">Un espacio para explorar, crear y aprender con herramientas digitales. <span style="font-size:12px;color:#5a6aa3">(Imagen referencial)</span></div></figcaption></figure>
+<figure style="margin:0;background:#fbfbf8;border:1px solid #d5def5;border-radius:20px;overflow:hidden"><img loading="lazy" decoding="async" src="img/web/aula.webp" alt="Estudiantes trabajando con robótica y laptops en el aula de innovación" style="width:100%;height:220px;object-fit:cover"><figcaption style="padding:18px 20px"><div style="font-weight:700;font-size:18px">Aula de innovación y tecnología</div><div style="font-size:15px;color:#33427a;margin-top:4px;line-height:1.5">Un espacio para explorar, crear y aprender con herramientas digitales.</div></figcaption></figure>
 </div>
 </div>
 
@@ -162,7 +191,7 @@ a{color:#0b3dc2}a:hover{color:#072a8f}
 <div><div style="font-weight:800;font-size:20px;color:#fbfbf8">Iberoamérica</div><div style="font-style:italic">Elige aprender</div></div>
 <div><div style="font-weight:700;color:#fbfbf8">Contacto</div>Jr. Tarma N° 100, San Ramón<br>WhatsApp 947 707 706<br>contacto@colegioiberoamerica.com</div>
 <div><div style="font-weight:700;color:#fbfbf8">Atención (lun–vie)</div>8:00 a. m. – 1:00 p. m.<br>5:00 p. m. – 6:30 p. m.</div>
-<div><div style="font-weight:700;color:#fbfbf8">Enlaces</div><a href="https://www.facebook.com/colegioiberoamerica" style="color:#ffc20e">Facebook</a><br><a href="https://wa.me/51947707706?text=Hola%2C%20quiero%20solicitar%20el%20Libro%20de%20Reclamaciones" style="color:#ffc20e">Libro de reclamaciones</a><br><a href="boletin/" style="color:#ffc20e">Boletín 2027</a></div>
+<div><div style="font-weight:700;color:#fbfbf8">Enlaces</div><a href="https://www.facebook.com/colegioiberoamerica" style="color:#ffc20e">Facebook</a><br><a href="libro-de-reclamaciones/" style="color:#ffc20e">Libro de reclamaciones</a><br><a href="boletin/" style="color:#ffc20e">Boletín 2027</a></div>
 </div>
 </div>
 
@@ -176,6 +205,11 @@ document.getElementById('registro').addEventListener('submit',function(e){e.prev
 var f=this.querySelectorAll('input,select');
 var t='Hola, quiero registrarme para la Admisión 2027.%0AApoderado: '+encodeURIComponent(f[0].value)+'%0ACelular: '+encodeURIComponent(f[1].value)+'%0AEstudiante: '+encodeURIComponent(f[2].value)+'%0AGrado: '+encodeURIComponent(f[3].value);
 window.location.href='https://wa.me/51947707706?text='+t;});
+</script>
+<script>
+(function(){var b=document.querySelector('.burger'),n=document.querySelector('.nav');
+b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false')})});})();
 </script>
 </body>
 </html>
