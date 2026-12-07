@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /libro-de-reclamaciones/
+
+Sitemap: https://colegioiberoamerica.com/sitemap.xml
