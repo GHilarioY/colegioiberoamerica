@@ -113,7 +113,7 @@ button{margin-top:20px;width:100%;background:#ffc20e;color:#0a1f5c;border:0;bord
 
 <div id="ok">
 <h1>Hoja de reclamación registrada</h1>
-<p class="sub no-print">Guarde esta copia. Para completar el envío al colegio, toque <b>Enviar por WhatsApp</b> o <b>Enviar por correo</b>. Le responderemos en un plazo máximo de 15 días hábiles.</p>
+<p class="sub no-print" id="okMsg">Guarde esta copia. Para completar el envío al colegio, toque <b>Enviar por WhatsApp</b> o <b>Enviar por correo</b>. Le responderemos en un plazo máximo de 15 días hábiles.</p>
 <div class="copia" id="copia"></div>
 <div class="acciones">
 <a class="wa" id="btnWa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
@@ -125,6 +125,8 @@ button{margin-top:20px;width:100%;background:#ffc20e;color:#0a1f5c;border:0;bord
 
 <script>
 // Datos del proveedor: completar RUC y razón social exactos según SUNAT
+// Dirección de la app web de Google Apps Script que guarda los reclamos
+var REGISTRO_URL='';
 var PROVEEDOR={razon:'Institución Educativa Particular "Iberoamérica"',ruc:'20444843315',dir:'Jr. Tarma N.º 100, San Ramón, Chanchamayo, Junín',correo:'contacto@colegioiberoamerica.com',wsp:'51947707706'};
 document.getElementById('pRazon').textContent=PROVEEDOR.razon;
 document.getElementById('pRuc').textContent=PROVEEDOR.ruc;
@@ -136,9 +138,7 @@ var fecha=p(now.getDate())+'/'+p(now.getMonth()+1)+'/'+now.getFullYear()+' '+p(n
 document.getElementById('numHoja').textContent=num;
 document.getElementById('fecha').textContent=fecha;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-document.getElementById('lr').addEventListener('submit',function(e){
-  e.preventDefault();
-  var d=Object.fromEntries(new FormData(this));
+function mostrar(d){
   var filas=[['Hoja N.º',num],['Fecha',fecha],['Proveedor',PROVEEDOR.razon],['RUC',PROVEEDOR.ruc],['Domicilio del proveedor',PROVEEDOR.dir],
    ['Consumidor',d.nombre],['Documento',d.tipodoc+' '+d.doc],['Domicilio',d.domicilio],['Teléfono',d.telefono],['Correo',d.correo],
    ['Padre, madre o apoderado',d.apoderado||'—'],['Bien contratado',d.tipobien+': '+d.bien],['Monto reclamado',d.monto?('S/ '+d.monto):'—'],
@@ -151,6 +151,24 @@ document.getElementById('lr').addEventListener('submit',function(e){
   document.getElementById('formulario').style.display='none';
   document.getElementById('ok').style.display='block';
   window.scrollTo(0,0);
+}
+document.getElementById('lr').addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=Object.fromEntries(new FormData(this));
+  if(!REGISTRO_URL){mostrar(d);return;}
+  var btn=this.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Enviando…';
+  fetch(REGISTRO_URL,{method:'POST',body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(r){
+    if(!r.ok)throw new Error(r.error);
+    num=r.num;fecha=r.fecha;
+    document.getElementById('numHoja').textContent=num;
+    mostrar(d);
+    document.getElementById('okMsg').innerHTML='Su '+esc(d.tipo.toLowerCase())+' quedó registrado con el N.º <b>'+esc(num)+'</b>. Le enviamos una copia a <b>'+esc(d.correo)+'</b>. Le responderemos a más tardar el <b>'+esc(r.limite)+'</b>.';
+    document.querySelector('.acciones .wa').style.display='none';document.querySelector('.acciones .mail').style.display='none';
+  }).catch(function(){
+    btn.disabled=false;btn.textContent='Enviar hoja de reclamación';
+    mostrar(d);
+    document.getElementById('okMsg').innerHTML='No pudimos registrar su hoja automáticamente. Para completar el envío, toque <b>Enviar por WhatsApp</b> o <b>Enviar por correo</b>.';
+  });
 });
 </script>
 </body>
