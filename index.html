@@ -202,8 +202,6 @@ html{scroll-behavior:smooth} img{max-width:100%} @media(max-width:640px){h1{font
 <span>Comparte nuestra web</span>
 <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fcolegioiberoamerica.com%2F" target="_blank" rel="noopener" aria-label="Compartir en Facebook" title="Compartir en Facebook" style="width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:inline-flex;align-items:center;justify-content:center;color:#d5def5;text-decoration:none;background:transparent;cursor:pointer;font-size:17px"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
 <a href="https://wa.me/?text=Conoce%20el%20Colegio%20Iberoam%C3%A9rica%20de%20San%20Ram%C3%B3n%20%E2%80%94%20Admisi%C3%B3n%202027%3A%20https%3A%2F%2Fcolegioiberoamerica.com%2F" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp" title="Compartir por WhatsApp" style="width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:inline-flex;align-items:center;justify-content:center;color:#d5def5;text-decoration:none;background:transparent;cursor:pointer;font-size:17px"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
-<button type="button" id="shareIg" aria-label="Compartir en Instagram" title="Compartir en Instagram" style="width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:inline-flex;align-items:center;justify-content:center;color:#d5def5;text-decoration:none;background:transparent;cursor:pointer;font-size:17px"><i class="fa-brands fa-instagram" aria-hidden="true"></i></button>
-<span id="shareMsg" role="status" style="display:none;color:#ffc20e">Enlace copiado: pégalo en tu historia de Instagram</span>
 </div>
 </div>
 
@@ -220,19 +218,6 @@ window.location.href='https://wa.me/51947707706?text='+t;});
 (function(){var b=document.querySelector('.burger'),n=document.querySelector('.nav');
 b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false')})});})();
-</script>
-<script>
-document.getElementById('shareIg').addEventListener('click',async function(){
- var url='https://colegioiberoamerica.com/', m=document.getElementById('shareMsg');
- var movil=window.matchMedia('(pointer:coarse)').matches;
- if(movil && navigator.share){try{await navigator.share({title:'Colegio Iberoamérica',text:'Conoce el Colegio Iberoamérica de San Ramón — Admisión 2027',url:url});return;}catch(e){if(e&&e.name==='AbortError')return;}}
- var ok=false;
- try{await navigator.clipboard.writeText(url);ok=true;}catch(e){}
- if(!ok){var t=document.createElement('textarea');t.value=url;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{ok=document.execCommand('copy');}catch(e){}t.remove();}
- m.textContent=ok?'Enlace copiado: pégalo en tu historia o publicación de Instagram':'Copia este enlace en Instagram: '+url;
- m.style.display='inline';setTimeout(function(){m.style.display='none'},6000);
- window.open('https://www.instagram.com/','_blank','noopener');
-});
 </script>
 </body>
 </html>
