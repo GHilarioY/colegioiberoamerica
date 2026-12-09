@@ -28,15 +28,45 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/fontawesome.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 <style>
 html{scroll-behavior:smooth}
-#nosotros,#espacios,#vida,#alianzas,#admision{scroll-margin-top:84px}
+#nosotros,#espacios,#vida,#alianzas,#admision,#boletin-destacado{scroll-margin-top:84px}
 .menu-fijo,.menu-fijo .hdr,.menu-fijo .hdr img{transition:all .25s ease}
 .menu-fijo.scrolled{box-shadow:0 6px 18px rgba(10,31,92,.12);background:rgba(251,251,248,.97)!important}
 .menu-fijo.scrolled .hdr{padding-top:8px!important;padding-bottom:8px!important}
 @media (min-width:761px){.menu-fijo.scrolled .hdr img{height:48px!important}}
 @media (max-width:760px){#nosotros,#espacios,#vida,#alianzas,#admision{scroll-margin-top:68px}}
 </style>
+<style>
+.bol-band{background:linear-gradient(135deg,#0a1f5c 0%,#1c1855 60%,#072a8f 100%);color:#fbfbf8;position:relative;overflow:hidden}
+.bol-band:before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,194,14,.10)}
+.bol-in{position:relative;max-width:1200px;margin:0 auto;padding:64px 24px;display:flex;gap:56px;align-items:center}
+.bol-txt{flex:1 1 560px}
+.bol-tag{display:inline-block;background:#ffc20e;color:#0a1f5c;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:7px 14px}
+.bol-band h2{margin:18px 0 0;font-size:40px;line-height:1.15;font-weight:800}
+.bol-band p{margin:16px 0 0;font-size:17px;line-height:1.6;color:#dfe7ff;max-width:620px}
+.bol-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.bol-chip{color:#fbfbf8;text-decoration:none;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 14px;transition:all .2s}
+.bol-chip:hover{background:#ffc20e;color:#0a1f5c;border-color:#ffc20e}
+.bol-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.bol-cta{background:#ffc20e;color:#0a1f5c;font-weight:800;text-decoration:none;border-radius:14px;padding:16px 28px;font-size:17px;box-shadow:0 8px 24px rgba(255,194,14,.35);animation:bolPulse 2.6s ease-in-out infinite}
+.bol-wa{color:#fbfbf8;font-weight:700;text-decoration:none;border-radius:14px;padding:16px 22px;font-size:16px;border:2px solid rgba(255,255,255,.6)}
+.bol-cover{flex:0 0 300px;position:relative;display:block;transform:rotate(3deg);transition:transform .3s;text-decoration:none}
+.bol-cover:hover{transform:rotate(0) scale(1.03)}
+.bol-cover img{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 24px 48px rgba(0,0,0,.45);border:4px solid #fbfbf8}
+.bol-cover span{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);background:#fbfbf8;color:#0a1f5c;font-weight:800;font-size:14px;border-radius:999px;padding:8px 16px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.nav a.nav-bol{background:#ffc20e;color:#0a1f5c!important;border-radius:999px;padding:6px 14px;margin:-6px 0}
+@keyframes bolPulse{0%,100%{box-shadow:0 8px 24px rgba(255,194,14,.35)}50%{box-shadow:0 8px 34px rgba(255,194,14,.7)}}
+@media (prefers-reduced-motion:reduce){.bol-cta{animation:none}}
+@media (max-width:760px){
+ .bol-in{flex-direction:column-reverse;gap:36px;padding:48px 20px}
+ .bol-cover{flex:none;width:62%;max-width:260px}
+ .bol-band h2{font-size:28px}
+ .bol-band p{font-size:16px}
+ .bol-btns a{flex:1 1 100%;text-align:center}
+ .nav a.nav-bol{margin:8px 0 4px;text-align:center;padding:12px}
+}
+</style>
 <link rel="preload" as="image" href="img/web/portada.webp">
-<script>(function(){var h=location.hash.slice(1);if(h&&!['nosotros','vida','espacios','admision','alianzas'].includes(h)){location.replace('boletin/#'+h);}})();</script>
+<script>(function(){var h=location.hash.slice(1);if(h&&!['nosotros','vida','espacios','admision','alianzas','boletin-destacado'].includes(h)){location.replace('boletin/#'+h);}})();</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Signika:wght@600;700&display=swap">
 <style>@media (max-width:760px){.compartir{justify-content:flex-start!important;padding-bottom:100px!important}}</style>
 <style>.compartir a:hover,.compartir button:hover{background:rgba(255,255,255,.12)!important;color:#fff!important}
@@ -98,7 +128,7 @@ html{scroll-behavior:smooth} img{max-width:100%} @media(max-width:640px){h1{font
 <a href="#vida" style="color:#0a1f5c;text-decoration:none">Vida escolar</a>
 <a href="#alianzas" style="color:#0a1f5c;text-decoration:none">Alianzas estratégicas</a>
 <a href="#admision" style="color:#0a1f5c;text-decoration:none">Admisión</a>
-<a href="boletin/" style="color:#0a1f5c;text-decoration:none" target="_blank" rel="noopener">Boletín 2027</a>
+<a class="nav-bol" href="boletin/" style="color:#0a1f5c;text-decoration:none" target="_blank" rel="noopener">📘 Boletín 2027</a>
 </nav>
 <a class="cta-top" href="#admision" style="background:#ffc20e;color:#0a1f5c;font-weight:700;text-decoration:none;border-radius:12px;padding:12px 22px;font-size:15px">Regístrate aquí</a>
 </div>
@@ -113,11 +143,28 @@ html{scroll-behavior:smooth} img{max-width:100%} @media(max-width:640px){h1{font
 <div class="ctas" style="display:flex;flex-wrap:wrap;gap:16px;margin-top:36px">
 <a href="#admision" style="background:#ffc20e;color:#0a1f5c;font-weight:700;text-decoration:none;border-radius:14px;padding:16px 28px;font-size:17px">Asegura su vacante 2027</a>
 <a href="https://wa.me/51947707706?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20admisi%C3%B3n%202027" style="background:#fbfbf8;color:#0a1f5c;font-weight:700;text-decoration:none;border-radius:14px;padding:16px 28px;font-size:17px">Escríbenos por WhatsApp</a>
+<a href="#boletin-destacado" style="color:#fbfbf8;font-weight:700;text-decoration:none;border-radius:14px;padding:16px 24px;font-size:17px;border:2px solid rgba(255,255,255,.7)">📘 Ver boletín 2027</a>
 </div>
 <div class="stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:56px;max-width:900px">
 <div style="background:rgba(10,31,92,0.75);border-radius:18px;padding:20px"><div style="font-size:40px;font-weight:800;color:#ffc20e;line-height:1">+25 años</div><div style="font-size:15px;margin-top:6px">formando estudiantes en San Ramón</div></div>
 <div style="background:rgba(10,31,92,0.75);border-radius:18px;padding:20px"><div style="font-size:40px;font-weight:800;color:#ffc20e;line-height:1">7</div><div style="font-size:15px;margin-top:6px">talleres y programas educativos: deporte, arte y lectura</div></div>
 </div>
+</div>
+</div>
+
+<!-- Boletín destacado -->
+<div id="boletin-destacado" class="bol-band">
+<div class="bol-in">
+<div class="bol-txt">
+<span class="bol-tag">📘 Boletín informativo 2027</span>
+<h2>Toda la información para decidir con tranquilidad</h2>
+<p>Conoce en un solo lugar todo lo que necesitas saber antes de matricular a tu hijo(a) en el Colegio Iberoamérica.</p>
+<div class="bol-btns">
+<a class="bol-cta" href="boletin/" target="_blank" rel="noopener">Ver el boletín 2027 →</a>
+<a class="bol-wa" href="https://wa.me/?text=Mira%20el%20bolet%C3%ADn%20de%20Admisi%C3%B3n%202027%20del%20Colegio%20Iberoam%C3%A9rica%3A%20https%3A%2F%2Fcolegioiberoamerica.com%2Fboletin%2F" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+</div>
+</div>
+<a class="bol-cover" href="boletin/" target="_blank" rel="noopener" aria-label="Abrir el boletín 2027"><img src="img/web/boletin-portada.webp" alt="Portada del boletín Admisión 2027 del Colegio Iberoamérica" loading="lazy" width="720" height="887"><span>Abrir boletín</span></a>
 </div>
 </div>
 

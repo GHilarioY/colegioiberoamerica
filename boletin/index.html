@@ -41,6 +41,9 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .bar{position:sticky;top:0;z-index:20;background:var(--blue2);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
 .bar .back{display:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.15);font-size:20px;line-height:38px;text-align:center;flex:none}
 .bar .ttl{font-weight:700;font-size:15px;line-height:1.2;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .web{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:12px;font-weight:600;color:#fff;text-decoration:none;border:1.5px solid rgba(255,255,255,.55);padding:5px 11px;border-radius:20px}
+.bar .web:hover{background:rgba(255,255,255,.15)}
+@media (max-width:360px){.bar .web span{display:none}.bar .web{padding:7px}}
 .bar .home{font-size:12px;font-weight:600;background:var(--yellow);color:var(--navy);padding:6px 12px;border-radius:20px;display:none}
 body.in .bar .back{display:block}
 body.in .bar .home{display:block}
@@ -230,6 +233,7 @@ a.btn{display:block;text-align:center;background:#25d366;color:#fff;text-decorat
   <div class="bar">
     <button class="back" id="back" aria-label="Volver">‹</button>
     <div class="ttl" id="ttl">Colegio Iberoamérica</div>
+    <a class="web" href="../" aria-label="Ir a la página principal del colegio"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Web del colegio</span></a>
     <button class="home" id="homeBtn">Menú</button>
   </div>
 
