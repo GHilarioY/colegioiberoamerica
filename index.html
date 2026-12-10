@@ -96,9 +96,14 @@ a{color:#0b3dc2}a:hover{color:#072a8f}
  .stats>div>div:first-child{font-size:28px!important}
  .stats>div>div:last-child{font-size:12.5px!important}
  .razones{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;padding-bottom:10px;margin:0 -20px;padding-left:20px;padding-right:20px}
- .razones>div{flex:0 0 82%;scroll-snap-align:start}
+ .razones>div{flex:0 0 100%;scroll-snap-align:start}
  .espacios-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;padding-bottom:10px;margin:0 -20px;padding-left:20px;padding-right:20px}
- .espacios-grid>figure{flex:0 0 82%;scroll-snap-align:start}
+ .espacios-grid>figure{flex:0 0 100%;scroll-snap-align:start}
+ .razones,.espacios-grid{gap:24px!important;scroll-padding:0 20px;scrollbar-width:none}
+ .razones::-webkit-scrollbar,.espacios-grid::-webkit-scrollbar{display:none}
+ .puntos{display:flex;justify-content:center;gap:8px;margin-top:14px}
+ .puntos button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:#c5cfe8;transition:all .25s;cursor:pointer}
+ .puntos button.on{width:22px;background:#0a1f5c}
  #nosotros,#vida,#espacios,#alianzas{padding-top:48px!important;padding-bottom:40px!important}
  #admision>div{padding:48px 20px!important}
  #admision form{padding:22px!important}
@@ -287,6 +292,7 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false')})});})();
 </script>
 <script>(function(){var m=document.querySelector('.menu-fijo');function f(){m.classList.toggle('scrolled',window.scrollY>40)}window.addEventListener('scroll',f,{passive:true});f();})();</script>
+<script>(function(){if(!matchMedia('(max-width:760px)').matches)return;document.querySelectorAll('.razones,.espacios-grid').forEach(function(c){var items=[...c.children];if(items.length<2)return;var d=document.createElement('div');d.className='puntos';items.forEach(function(it,i){var b=document.createElement('button');b.setAttribute('aria-label','Ver '+(i+1)+' de '+items.length);b.onclick=function(){c.scrollTo({left:it.offsetLeft-c.offsetLeft-20,behavior:'smooth'})};d.appendChild(b)});c.after(d);var bs=[...d.children];function u(){var w=items[0].offsetWidth+24;var i=Math.round(c.scrollLeft/w);bs.forEach(function(b,j){b.classList.toggle('on',j===i)})}c.addEventListener('scroll',u,{passive:true});u()})})();</script>
 <script src="https://asistente-iberoamerica-10795637282.southamerica-west1.run.app/widget.js" defer></script>
 </body>
 </html>
